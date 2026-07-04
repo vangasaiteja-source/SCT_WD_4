@@ -1,0 +1,24 @@
+HTML
+<input id="task" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+JavaScript
+function addTask(){
+    let task=document.getElementById("task").value;
+
+    if(task==="") return;
+
+    let li=document.createElement("li");
+    li.innerHTML=`
+    ${task}
+    <button onclick="this.parentElement.remove()">Delete</button>
+    `;
+
+    li.onclick=function(){
+        this.style.textDecoration="line-through";
+    };
+
+    document.getElementById("list").appendChild(li);
+    document.getElementById("task").value="";
+}
